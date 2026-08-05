@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.20">
+	<ConfigVersions>
+		<Metadata name="Catalog.Отделы" id="b51fd124-eb9d-41b9-a2e9-91cfdab6c856" configVersion="cc6bca950a741f44a0c369b7e6f74afc00000000"/>
+		<Metadata name="Catalog.Сотрудники" id="9779fd14-4bb3-4775-a4a3-7d1fcf099d67" configVersion="20eb99b53449244eacc09277e0fdc36000000000">
+			<Metadata name="Catalog.Сотрудники.Attribute.ДатаРождения" id="39bed9cc-045b-4c0c-b665-e221d3473d86"/>
+			<Metadata name="Catalog.Сотрудники.Attribute.Отдел" id="73a1e330-0c48-4285-9771-f7d4f47b7330"/>
+			<Metadata name="Catalog.Сотрудники.Attribute.Отчество" id="b89e4db6-6e4b-4433-9cfa-e6d3a73e2b7f"/>
+			<Metadata name="Catalog.Сотрудники.Attribute.Email" id="bca2d2cd-f524-4090-9804-f79866b82cde"/>
+			<Metadata name="Catalog.Сотрудники.Attribute.Фамилия" id="e267c362-4fef-4aaa-a568-9b01006edc86"/>
+			<Metadata name="Catalog.Сотрудники.Attribute.Статус" id="fcdd5a15-e11e-4fbe-9806-edaf553c0a46"/>
+		</Metadata>
+		<Metadata name="Catalog.Сотрудники.Form.СписокСотрудников" id="53c1ab1f-46fb-442a-897a-36e690693051" configVersion="a793c10075c0c74d8e67550c234290f700000000"/>
+		<Metadata name="Catalog.Сотрудники.Form.СписокСотрудников.Form" id="53c1ab1f-46fb-442a-897a-36e690693051.0" configVersion="5925790d4f0d34478719545491ebba9100000000"/>
+		<Metadata name="Catalog.Сотрудники.Form.ЭлементСотрудник" id="1dbb3003-2fca-4517-9ada-472871fc64af" configVersion="50d62002df5b7741a9fd62abf0175a1f00000000"/>
+		<Metadata name="Catalog.Сотрудники.Form.ЭлементСотрудник.Form" id="1dbb3003-2fca-4517-9ada-472871fc64af.0" configVersion="21122797beb2914cb8de21b06117017a00000000"/>
+		<Metadata name="Catalog.Сотрудники.ObjectModule" id="9779fd14-4bb3-4775-a4a3-7d1fcf099d67.0" configVersion="ccc7aa0a7c78184bbd3d42e61aa1f87c00000000"/>
+		<Metadata name="Configuration.Конфигурация" id="0832586d-2ad3-4105-b022-dac15a69c400" configVersion="868936e4188e864f92c719dcf2755a2e00000000"/>
+		<Metadata name="Enum.СтатусСотрудника" id="3cdd8408-7b27-4907-959b-c61f057ebfb8" configVersion="96bdd8ba27727a4a9fdd808c9b29410a00000000">
+			<Metadata name="Enum.СтатусСотрудника.EnumValue.Уволен" id="06c4deb1-bc8b-425d-b93e-a643b5decabc"/>
+			<Metadata name="Enum.СтатусСотрудника.EnumValue.Стажер" id="8b93603e-e450-4c2c-bbd2-82cd705628d2"/>
+			<Metadata name="Enum.СтатусСотрудника.EnumValue.ВОтпуске" id="afb9bda5-10d6-4251-9323-ba73aa8668ed"/>
+			<Metadata name="Enum.СтатусСотрудника.EnumValue.Нанят" id="e7464976-8d85-43f2-8c04-c03057d75a6f"/>
+		</Metadata>
+		<Metadata name="Language.Русский" id="c84b0a3d-e99b-4410-aea1-4c281656e5bb" configVersion="3f08c4a7d258034384c942041a2228da00000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
