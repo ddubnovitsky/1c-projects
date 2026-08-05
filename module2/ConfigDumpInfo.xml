@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.20">
+	<ConfigVersions>
+		<Metadata name="Catalog.Клиенты" id="3f9b1903-175b-4b15-8652-e380a79972ac" configVersion="59ec220a3fec214a9843f786a48a63f900000000">
+			<Metadata name="Catalog.Клиенты.Attribute.Email" id="2ee0745a-002f-442d-b676-eed96996e8ca"/>
+			<Metadata name="Catalog.Клиенты.Attribute.Телефон" id="8226f9cd-a2bf-49eb-9c3a-ca3b99e884d5"/>
+		</Metadata>
+		<Metadata name="Catalog.Клиенты.ManagerModule" id="3f9b1903-175b-4b15-8652-e380a79972ac.3" configVersion="9b455c1ddd0f3343bc4521fa654a6f2c00000000"/>
+		<Metadata name="Catalog.Клиенты.ObjectModule" id="3f9b1903-175b-4b15-8652-e380a79972ac.0" configVersion="c9fac0dffe99f144a4c5d394835493f200000000"/>
+		<Metadata name="Catalog.Услуги" id="7a1604ab-b92a-4afb-9b5e-5a3cc812f088" configVersion="676cc9a4dc2e5c45b58e38de090a2ef400000000">
+			<Metadata name="Catalog.Услуги.Attribute.Цена" id="30e34045-81c5-43ef-943b-6b10eb821880"/>
+		</Metadata>
+		<Metadata name="Configuration.Конфигурация" id="8f530a5d-517f-464f-9ab4-88124ac08acc" configVersion="87fe0ed8589b72428b5b2562ddb67a4900000000"/>
+		<Metadata name="Document.Заявка" id="628b3942-117a-4eb0-9517-fffe800f0ac8" configVersion="6d18e238232c174887f585f7ee88a2dc00000000">
+			<Metadata name="Document.Заявка.TabularSection.Услуги.Attribute.Количество" id="02247902-1ed4-4ed1-ade4-6078ac69c2ed"/>
+			<Metadata name="Document.Заявка.Attribute.СуммаДокумента" id="1211a6f4-7e71-43ea-9fc0-78642b3ab657"/>
+			<Metadata name="Document.Заявка.TabularSection.Услуги.Attribute.Сумма" id="38255e63-5c66-4d16-ab7f-01b1740c9b83"/>
+			<Metadata name="Document.Заявка.TabularSection.Услуги.Attribute.Услуга" id="6f2754d4-86f9-4a48-9c9c-77559053a8e1"/>
+			<Metadata name="Document.Заявка.Command.Печать" id="79767b38-e92c-44a9-ae3a-ef33e90f3cc0"/>
+			<Metadata name="Document.Заявка.TabularSection.Услуги" id="a865b76a-2ae4-4a36-881f-708e62eb4d14"/>
+			<Metadata name="Document.Заявка.TabularSection.Услуги.Attribute.Цена" id="b4e89f21-ce62-4be2-8631-70422481edee"/>
+			<Metadata name="Document.Заявка.Attribute.Клиент" id="bb422436-cf56-47be-b804-cea581e4ecea"/>
+			<Metadata name="Document.Заявка.Attribute.СтатусЗаявки" id="eb498ae7-83e6-448c-82f9-7e6758c2159a"/>
+		</Metadata>
+		<Metadata name="Document.Заявка.Command.Печать.CommandModule" id="79767b38-e92c-44a9-ae3a-ef33e90f3cc0.2" configVersion="0ef43691b026c64b97ce5db8b3ddc8c500000000"/>
+		<Metadata name="Document.Заявка.Form.ЗаявкаФорма" id="55a70116-6abc-435f-a261-72c394f7a8c5" configVersion="b18a532302d5dc49975d760119bdd3d200000000"/>
+		<Metadata name="Document.Заявка.Form.ЗаявкаФорма.Form" id="55a70116-6abc-435f-a261-72c394f7a8c5.0" configVersion="5d854f32d4820743b0fd0dbe9019847c00000000"/>
+		<Metadata name="Document.Заявка.ManagerModule" id="628b3942-117a-4eb0-9517-fffe800f0ac8.2" configVersion="f13c590a14686349b6436ccdc908a5a200000000"/>
+		<Metadata name="Document.Заявка.ObjectModule" id="628b3942-117a-4eb0-9517-fffe800f0ac8.0" configVersion="dd2b240b3f438845a8eba8227e02d26e00000000"/>
+		<Metadata name="Document.Заявка.Template.Печать" id="170a4b68-1740-4afb-8d6b-6f9c109721f2" configVersion="149593986a98d049bd476c4b2667766700000000"/>
+		<Metadata name="Document.Заявка.Template.Печать.Template" id="170a4b68-1740-4afb-8d6b-6f9c109721f2.0" configVersion="38b7079be3dddf4e972cc4005938347600000000"/>
+		<Metadata name="Enum.СтатусыЗаявок" id="8c42e2c5-c0f7-4322-b1c3-a658539ef364" configVersion="35dc842b613a204d80c3363ae7f99c2000000000">
+			<Metadata name="Enum.СтатусыЗаявок.EnumValue.ВРаботе" id="21ed7a6b-a3d3-4a52-b4e9-9c69d9e9aae2"/>
+			<Metadata name="Enum.СтатусыЗаявок.EnumValue.Новая" id="a38bb11c-c5d2-4e2d-ab40-b2a49e89bfa2"/>
+			<Metadata name="Enum.СтатусыЗаявок.EnumValue.Отменена" id="f6334a66-a43c-4bb6-8dfb-3d35a989a8fc"/>
+			<Metadata name="Enum.СтатусыЗаявок.EnumValue.Выполнена" id="f7ce96ae-6d8f-4598-a80d-e9396cfdb9f1"/>
+		</Metadata>
+		<Metadata name="Language.Русский" id="36fd87b6-c190-4f52-9e50-cce5f940a0dd" configVersion="42832914a6ccbe4c95c8ce56f43b820d00000000"/>
+		<Metadata name="Subsystem.УчетЗаявок" id="df659baf-05ff-4e68-86f4-1d75104e9e26" configVersion="be0ac1144f82e846a8fa88e71f53100000000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
