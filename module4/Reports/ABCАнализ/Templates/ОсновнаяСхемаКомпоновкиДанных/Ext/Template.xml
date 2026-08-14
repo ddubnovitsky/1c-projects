@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Контрагент</dataPath>
+			<field>Контрагент</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаОплаты</dataPath>
+			<field>СуммаОплаты</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма оплаты</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ABCКлассВыручка</dataPath>
+			<field>ABCКлассВыручка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ABCКласс выручка</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НарастающийПроцент</dataPath>
+			<field>НарастающийПроцент</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нарастающий процент</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПродажОборот</dataPath>
+			<field>СуммаПродажОборот</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма продаж оборот</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ПродажиОбороты.Контрагент КАК Контрагент,
+	СУММА(ПродажиОбороты.СуммаВыручкиОборот) КАК СуммаВыручкиОборот
+ПОМЕСТИТЬ Продажи_ВТ
+ИЗ
+	РегистрНакопления.Продажи.Обороты КАК ПродажиОбороты
+
+СГРУППИРОВАТЬ ПО
+	ПродажиОбороты.Контрагент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВзаиморасчетыСПокупателямиОбороты.Контрагент КАК Контрагент,
+	СУММА(ВзаиморасчетыСПокупателямиОбороты.СуммаЗадолженностиОборот) КАК СуммаОплаты
+ПОМЕСТИТЬ Рачеты_ВТ
+ИЗ
+	РегистрНакопления.ВзаиморасчетыСПокупателями.Обороты КАК ВзаиморасчетыСПокупателямиОбороты
+
+СГРУППИРОВАТЬ ПО
+	ВзаиморасчетыСПокупателямиОбороты.Контрагент; 
+	
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(Продажи_ВТ.Контрагент, Рачеты_ВТ.Контрагент) КАК Контрагент,
+	ЕСТЬNULL(Продажи_ВТ.СуммаВыручкиОборот, 0) КАК СуммаПродажОборот,
+	ЕСТЬNULL(Рачеты_ВТ.СуммаОплаты, 0) КАК СуммаОплаты
+ПОМЕСТИТЬ СводныеДанные_ВТ
+ИЗ
+	Продажи_ВТ КАК Продажи_ВТ
+		ЛЕВОЕ СОЕДИНЕНИЕ Рачеты_ВТ КАК Рачеты_ВТ
+		ПО Продажи_ВТ.Контрагент = Рачеты_ВТ.Контрагент
+; 
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	СУММА(СводныеДанные_ВТ.СуммаПродажОборот) КАК ОбщаяВыручка
+ПОМЕСТИТЬ Итоги_ВТ
+ИЗ
+	СводныеДанные_ВТ КАК СводныеДанные_ВТ
+;  
+
+////////////////////////////////////////////////////////////////////////////////
+// Вычисляем нарастающий итог и долю каждого контрагента
+ВЫБРАТЬ
+	Т1.Контрагент КАК Контрагент,
+	Т1.СуммаПродажОборот КАК СуммаПродажОборот,
+	Т1.СуммаОплаты КАК СуммаОплаты,
+	СУММА(Т2.СуммаПродажОборот) КАК НарастающаяСумма,
+	ВЫБОР
+		КОГДА Итоги_ВТ.ОбщаяВыручка = 0 Тогда 0
+		ИНАЧЕ ВЫРАЗИТЬ((СУММА(Т2.СуммаПродажОборот) / Итоги_ВТ.ОбщаяВыручка) * 100 КАК Число(15, 2))
+	КОНЕЦ КАК НарастающийПроцент
+ПОМЕСТИТЬ НарастающийИтог_ВТ
+ИЗ
+	СводныеДанные_ВТ КАК Т1
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ СводныеДанные_ВТ КАК Т2
+		ПО Т2.СуммаПродажОборот &gt;= Т1.СуммаПродажОборот
+		,
+		Итоги_ВТ КАК Итоги_ВТ
+
+СГРУППИРОВАТЬ ПО
+	Т1.Контрагент,
+	Т1.СуммаПродажОборот,
+	Т1.СуммаОплаты,
+	Итоги_ВТ.ОбщаяВыручка
+;     
+
+////////////////////////////////////////////////////////////////////////////////
+// Финальный выбор с присвоением класса (A / B / C)
+ВЫБРАТЬ
+	НарастающийИтог_ВТ.Контрагент КАК Контрагент,
+	НарастающийИтог_ВТ.СуммаПродажОборот КАК СуммаПродажОборот,
+	НарастающийИтог_ВТ.СуммаОплаты КАК СуммаОплаты,
+	НарастающийИтог_ВТ.НарастающийПроцент КАК НарастающийПроцент,
+	ВЫБОР
+		КОГДА НарастающийИтог_ВТ.НарастающийПроцент &lt;= 80 ТОГДА "Класс A"
+		КОГДА НарастающийИтог_ВТ.НарастающийПроцент &lt;= 95 ТОГДА "Класс B"
+		ИНАЧЕ "Класс C"
+	КОНЕЦ КАК ABCКлассВыручка
+ИЗ
+	НарастающийИтог_ВТ КАК НарастающийИтог_ВТ
+
+УПОРЯДОЧИТЬ ПО
+	НарастающийИтог_ВТ.СуммаПродажОборот УБЫВ</query>
+	</dataSet>
+	<totalField>
+		<dataPath>СуммаОплаты</dataPath>
+		<expression>Сумма(СуммаОплаты)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаПродажОборот</dataPath>
+		<expression>Сумма(СуммаПродажОборот)</expression>
+	</totalField>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Контрагент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаПродажОборот</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаОплаты</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НарастающийПроцент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ABCКлассВыручка</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
